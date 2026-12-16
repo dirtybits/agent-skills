@@ -3,6 +3,506 @@
   "agentvouch_author_wallet": "asuavUDGmrVHr4oD1b4QtnnXgtnEcBa8qdkfZz7WZgw",
   "skills": [
     {
+      "name": "airtable",
+      "path": "skills/airtable",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Airtable",
+        "Productivity",
+        "Database",
+        "API"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: community"
+        ]
+      },
+      "author": "community"
+    },
+    {
+      "name": "apple-notes",
+      "path": "skills/apple-notes",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Notes",
+        "Apple",
+        "macOS",
+        "note-taking"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "apple-reminders",
+      "path": "skills/apple-reminders",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Reminders",
+        "tasks",
+        "todo",
+        "macOS",
+        "Apple"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "architecture-diagram",
+      "path": "skills/architecture-diagram",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "architecture",
+        "diagrams",
+        "SVG",
+        "HTML",
+        "visualization",
+        "infrastructure",
+        "cloud"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Cocoon AI (hello@cocoon-ai.com), ported by Hermes Agent"
+        ]
+      },
+      "author": "Cocoon AI (hello@cocoon-ai.com), ported by Hermes Agent"
+    },
+    {
+      "name": "arxiv",
+      "path": "skills/arxiv",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Research",
+        "Arxiv",
+        "Papers",
+        "Academic",
+        "Science",
+        "API"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "ascii-art",
+      "path": "skills/ascii-art",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "ASCII",
+        "Art",
+        "Banners",
+        "Creative",
+        "Unicode",
+        "Text-Art",
+        "pyfiglet",
+        "figlet",
+        "cowsay",
+        "boxes"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "ASCII art skill by 0xbyt4 with Hermes Agent contributions; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: 0xbyt4, Hermes Agent"
+        ]
+      },
+      "author": "0xbyt4, Hermes Agent"
+    },
+    {
+      "name": "ascii-video",
+      "path": "skills/ascii-video",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "ASCII",
+        "Video",
+        "FFmpeg",
+        "Terminal-Art"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: SHL0MS, Hermes Agent"
+        ]
+      },
+      "author": "SHL0MS, Hermes Agent"
+    },
+    {
+      "name": "baoyu-infographic",
+      "path": "skills/baoyu-infographic",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "infographic",
+        "visual-summary",
+        "creative",
+        "image-generation"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: \u5b9d\u7389 (JimLiu)"
+        ]
+      },
+      "author": "\u5b9d\u7389 (JimLiu)"
+    },
+    {
+      "name": "blocked-page-recovery",
+      "path": "skills/blocked-page-recovery",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Research",
+        "Archives",
+        "Wayback",
+        "Paywall",
+        "WAF",
+        "Fallback"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "blogwatcher",
+      "path": "skills/blogwatcher",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "RSS",
+        "Blogs",
+        "Feed-Reader",
+        "Monitoring"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "RSS/blog monitoring skill by JulienTant (fork of Hyaxia/blogwatcher); synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: JulienTant (fork of Hyaxia/blogwatcher)"
+        ]
+      },
+      "author": "JulienTant (fork of Hyaxia/blogwatcher)"
+    },
+    {
+      "name": "box",
+      "path": "skills/box",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Box",
+        "Productivity",
+        "Cloud Storage",
+        "Collaboration",
+        "Metadata",
+        "Content Extraction",
+        "CLI",
+        "SDK"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Chris Kim (iskysun96), Hermes Agent"
+        ]
+      },
+      "author": "Chris Kim (iskysun96), Hermes Agent"
+    },
+    {
+      "name": "claude-code",
+      "path": "skills/claude-code",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Coding-Agent",
+        "Claude",
+        "Anthropic",
+        "Code-Review",
+        "Refactoring",
+        "PTY",
+        "Automation"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent + Teknium"
+        ]
+      },
+      "author": "Hermes Agent + Teknium"
+    },
+    {
+      "name": "claude-design",
+      "path": "skills/claude-design",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "design",
+        "html",
+        "prototype",
+        "ux",
+        "ui",
+        "creative",
+        "artifact",
+        "deck",
+        "motion",
+        "design-system"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: BadTechBandit"
+        ]
+      },
+      "author": "BadTechBandit"
+    },
+    {
+      "name": "codebase-inspection",
+      "path": "skills/codebase-inspection",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "LOC",
+        "Code Analysis",
+        "pygount",
+        "Codebase",
+        "Metrics",
+        "Repository"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "codex",
+      "path": "skills/codex",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Coding-Agent",
+        "Codex",
+        "OpenAI",
+        "Code-Review",
+        "Refactoring"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "comfyui",
+      "path": "skills/comfyui",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "comfyui",
+        "creative"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by [kshitijk4poor, alt-glitch, purzbeats]; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: [kshitijk4poor, alt-glitch, purzbeats]"
+        ]
+      },
+      "author": "[kshitijk4poor, alt-glitch, purzbeats]"
+    },
+    {
+      "name": "competitor-news-monitor",
+      "path": "skills/competitor-news-monitor",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Competitors",
+        "News",
+        "Market-Research",
+        "Monitoring"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Ben Barclay (benbarclay), Hermes Agent"
+        ]
+      },
+      "author": "Ben Barclay (benbarclay), Hermes Agent"
+    },
+    {
+      "name": "computer-use",
+      "path": "skills/computer-use",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "computer-use",
+        "desktop",
+        "automation",
+        "gui",
+        "cross-platform"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Francesco Bonacci (f-trycua), Hermes Agent"
+        ]
+      },
+      "author": "Francesco Bonacci (f-trycua), Hermes Agent"
+    },
+    {
+      "name": "design-md",
+      "path": "skills/design-md",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "design",
+        "design-system",
+        "tokens",
+        "ui",
+        "accessibility",
+        "wcag",
+        "tailwind",
+        "dtcg",
+        "google"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "document-to-action-items",
+      "path": "skills/document-to-action-items",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Documents",
+        "OCR",
+        "Action-Items",
+        "Deadlines",
+        "Extraction"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Ben Barclay (benbarclay), Hermes Agent"
+        ]
+      },
+      "author": "Ben Barclay (benbarclay), Hermes Agent"
+    },
+    {
+      "name": "docx",
+      "path": "skills/docx",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "word",
+        "docx",
+        "documents",
+        "office",
+        "templates",
+        "revisions",
+        "comments"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Nous Research"
+        ]
+      },
+      "author": "Nous Research"
+    },
+    {
+      "name": "dogfood",
+      "path": "skills/dogfood",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "qa",
+        "testing",
+        "browser",
+        "web",
+        "dogfood"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Teknium (teknium1), Hermes Agent"
+        ]
+      },
+      "author": "Teknium (teknium1), Hermes Agent"
+    },
+    {
+      "name": "email-inbox-triage",
+      "path": "skills/email-inbox-triage",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Email",
+        "Inbox",
+        "Triage",
+        "Replies",
+        "Productivity"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Ben Barclay (benbarclay), Hermes Agent"
+        ]
+      },
+      "author": "Ben Barclay (benbarclay), Hermes Agent"
+    },
+    {
       "name": "ethereum-development",
       "path": "skills/ethereum-development",
       "origin": "authored",
@@ -18,6 +518,54 @@
         "dapp"
       ],
       "publish_decision": "candidate"
+    },
+    {
+      "name": "evaluating-llms-harness",
+      "path": "skills/evaluating-llms-harness",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "Evaluation",
+        "LM Evaluation Harness",
+        "Benchmarking",
+        "MMLU",
+        "HumanEval",
+        "GSM8K",
+        "EleutherAI",
+        "Model Quality",
+        "Academic Benchmarks",
+        "Industry Standard"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by Orchestra Research; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Orchestra Research"
+        ]
+      },
+      "author": "Orchestra Research"
+    },
+    {
+      "name": "excalidraw",
+      "path": "skills/excalidraw",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "Excalidraw",
+        "Diagrams",
+        "Flowcharts",
+        "Architecture",
+        "Visualization",
+        "JSON"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Created by Hermes Agent + dirtybits; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
     },
     {
       "name": "financial-analysis",
@@ -52,6 +600,28 @@
       }
     },
     {
+      "name": "findmy",
+      "path": "skills/findmy",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "FindMy",
+        "AirTag",
+        "location",
+        "tracking",
+        "macOS",
+        "Apple"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
       "name": "fix-bugbot-pr-comments",
       "path": "skills/fix-bugbot-pr-comments",
       "origin": "authored",
@@ -84,6 +654,160 @@
       }
     },
     {
+      "name": "gif-search",
+      "path": "skills/gif-search",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "GIF",
+        "Media",
+        "Search",
+        "Tenor",
+        "API"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "github",
+      "path": "skills/github",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "github",
+        "gh",
+        "git",
+        "pull-requests",
+        "issues",
+        "code-review",
+        "repos",
+        "auth",
+        "ci"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Ben Barclay (benbarclay), Hermes Agent"
+        ]
+      },
+      "author": "Ben Barclay (benbarclay), Hermes Agent"
+    },
+    {
+      "name": "github-auth",
+      "path": "skills/github-auth",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "GitHub",
+        "Authentication",
+        "Git",
+        "gh-cli",
+        "SSH",
+        "Setup"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Created by Hermes Agent + dirtybits; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "github-code-review",
+      "path": "skills/github-code-review",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "GitHub",
+        "Code-Review",
+        "Pull-Requests",
+        "Git",
+        "Quality"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Created by Hermes Agent + dirtybits; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "github-issues",
+      "path": "skills/github-issues",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "GitHub",
+        "Issues",
+        "Project-Management",
+        "Bug-Tracking",
+        "Triage"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Created by Hermes Agent + dirtybits; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "github-pr-workflow",
+      "path": "skills/github-pr-workflow",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "GitHub",
+        "Pull-Requests",
+        "CI/CD",
+        "Git",
+        "Automation",
+        "Merge"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Created by Hermes Agent + dirtybits; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "github-repo-management",
+      "path": "skills/github-repo-management",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "GitHub",
+        "Repositories",
+        "Git",
+        "Releases",
+        "Secrets",
+        "Configuration"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Created by Hermes Agent + dirtybits; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
       "name": "github-workflows",
       "path": "skills/github-workflows",
       "origin": "local-hermes-agent-dirtybits-created",
@@ -99,10 +823,58 @@
       "provenance": {
         "summary": "Local Hermes Agent + dirtybits-created umbrella skill. No exact public/Hermes-repo match found for this umbrella skill name during 2026-06-25 provenance spike.",
         "attribution_notes": [
-          "Includes preserved absorbed-package references; retain source/author/license metadata in those files."
+          "Includes preserved absorbed-package references; retain source/author/license metadata in those files.",
+          "Content re-synced from local Hermes skill set on 2026-12-16."
         ]
       },
       "author": "Hermes Agent + dirtybits"
+    },
+    {
+      "name": "google-workspace",
+      "path": "skills/google-workspace",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Google",
+        "Gmail",
+        "Calendar",
+        "Drive",
+        "Sheets",
+        "Docs",
+        "Contacts",
+        "Email",
+        "OAuth"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Nous Research"
+        ]
+      },
+      "author": "Nous Research"
+    },
+    {
+      "name": "grounded-citations",
+      "path": "skills/grounded-citations",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Research",
+        "Citations",
+        "Grounding",
+        "Sources",
+        "Web",
+        "Reports"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent + Teknium"
+        ]
+      },
+      "author": "Hermes Agent + Teknium"
     },
     {
       "name": "guarded-db-migration",
@@ -120,6 +892,285 @@
       "publish_decision": "candidate"
     },
     {
+      "name": "hermes-agent",
+      "path": "skills/hermes-agent",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "hermes",
+        "setup",
+        "configuration",
+        "multi-agent",
+        "spawning",
+        "cli",
+        "gateway",
+        "bots",
+        "bot-mode",
+        "features",
+        "themes",
+        "skins",
+        "desktop-plugins",
+        "tui-widgets",
+        "petdex",
+        "development"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent + Teknium"
+        ]
+      },
+      "author": "Hermes Agent + Teknium"
+    },
+    {
+      "name": "hermes-agent-skill-authoring",
+      "path": "skills/hermes-agent-skill-authoring",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "skills",
+        "authoring",
+        "hermes-agent",
+        "conventions",
+        "skill-md"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "himalaya",
+      "path": "skills/himalaya",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Email",
+        "IMAP",
+        "SMTP",
+        "CLI",
+        "Communication"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: community"
+        ]
+      },
+      "author": "community"
+    },
+    {
+      "name": "huggingface-hub",
+      "path": "skills/huggingface-hub",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "huggingface",
+        "hf",
+        "models",
+        "datasets",
+        "hub",
+        "mlops"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by Hugging Face; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hugging Face"
+        ]
+      },
+      "author": "Hugging Face"
+    },
+    {
+      "name": "humanizer",
+      "path": "skills/humanizer",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "writing",
+        "editing",
+        "humanize",
+        "anti-ai-slop",
+        "voice",
+        "prose",
+        "text"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Siqi Chen (@blader, https://github.com/blader/humanizer), ported by Hermes Agent"
+        ]
+      },
+      "author": "Siqi Chen (@blader, https://github.com/blader/humanizer), ported by Hermes Agent"
+    },
+    {
+      "name": "imessage",
+      "path": "skills/imessage",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "iMessage",
+        "SMS",
+        "messaging",
+        "macOS",
+        "Apple"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "inspecting-hermes-desktop-dom",
+      "path": "skills/inspecting-hermes-desktop-dom",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "desktop",
+        "electron",
+        "cdp",
+        "dom",
+        "ui-verification",
+        "self-inspection"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "llama-cpp",
+      "path": "skills/llama-cpp",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "llama.cpp",
+        "GGUF",
+        "Quantization",
+        "Hugging Face Hub",
+        "CPU Inference",
+        "Apple Silicon",
+        "Edge Deployment",
+        "AMD GPUs",
+        "Intel GPUs",
+        "NVIDIA",
+        "URL-first"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by Orchestra Research; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Orchestra Research"
+        ]
+      },
+      "author": "Orchestra Research"
+    },
+    {
+      "name": "llm-wiki",
+      "path": "skills/llm-wiki",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "wiki",
+        "knowledge-base",
+        "research",
+        "notes",
+        "markdown",
+        "rag-alternative"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "manim-video",
+      "path": "skills/manim-video",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Manim",
+        "Animation",
+        "Math",
+        "Video"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: SHL0MS, Hermes Agent"
+        ]
+      },
+      "author": "SHL0MS, Hermes Agent"
+    },
+    {
+      "name": "maps",
+      "path": "skills/maps",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "maps",
+        "geocoding",
+        "places",
+        "routing",
+        "distance",
+        "directions",
+        "nearby",
+        "location",
+        "openstreetmap",
+        "nominatim",
+        "overpass",
+        "osrm"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Mibayy"
+        ]
+      },
+      "author": "Mibayy"
+    },
+    {
+      "name": "meeting-action-items",
+      "path": "skills/meeting-action-items",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Meetings",
+        "Action-Items",
+        "Follow-Up",
+        "Productivity"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Ben Barclay (benbarclay), Hermes Agent"
+        ]
+      },
+      "author": "Ben Barclay (benbarclay), Hermes Agent"
+    },
+    {
       "name": "multi-agent-worktree-discipline",
       "path": "skills/multi-agent-worktree-discipline",
       "origin": "authored",
@@ -132,6 +1183,72 @@
         "session-bootstrap"
       ],
       "publish_decision": "candidate"
+    },
+    {
+      "name": "nano-pdf",
+      "path": "skills/nano-pdf",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "PDF",
+        "Documents",
+        "Editing",
+        "NLP",
+        "Productivity"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by community; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: community"
+        ]
+      },
+      "author": "community"
+    },
+    {
+      "name": "node-inspect-debugger",
+      "path": "skills/node-inspect-debugger",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "debugging",
+        "nodejs",
+        "node-inspect",
+        "cdp",
+        "breakpoints",
+        "ui-tui"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "notion",
+      "path": "skills/notion",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Notion",
+        "Productivity",
+        "Notes",
+        "Database",
+        "API",
+        "CLI",
+        "Workers"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: community"
+        ]
+      },
+      "author": "community"
     },
     {
       "name": "npm-publish",
@@ -148,6 +1265,141 @@
       "publish_decision": "candidate"
     },
     {
+      "name": "obsidian",
+      "path": "skills/obsidian",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Obsidian",
+        "Notes",
+        "Markdown",
+        "Vault"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Teknium (teknium1), Hermes Agent"
+        ]
+      },
+      "author": "Teknium (teknium1), Hermes Agent"
+    },
+    {
+      "name": "ocr-and-documents",
+      "path": "skills/ocr-and-documents",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "PDF",
+        "Documents",
+        "Research",
+        "Arxiv",
+        "Text-Extraction",
+        "OCR"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Created by Hermes Agent + dirtybits; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "opencode",
+      "path": "skills/opencode",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Coding-Agent",
+        "OpenCode",
+        "Autonomous",
+        "Refactoring",
+        "Code-Review"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "openhue",
+      "path": "skills/openhue",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "Smart-Home",
+        "Hue",
+        "Lights",
+        "IoT",
+        "Automation"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by community; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: community"
+        ]
+      },
+      "author": "community"
+    },
+    {
+      "name": "p5js",
+      "path": "skills/p5js",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "creative-coding",
+        "generative-art",
+        "p5js",
+        "canvas",
+        "interactive",
+        "visualization",
+        "webgl",
+        "shaders",
+        "animation"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: SHL0MS, Hermes Agent"
+        ]
+      },
+      "author": "SHL0MS, Hermes Agent"
+    },
+    {
+      "name": "pdf",
+      "path": "skills/pdf",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "pdf",
+        "documents",
+        "forms",
+        "ocr",
+        "text-extraction",
+        "reportlab",
+        "pypdf",
+        "pdfplumber",
+        "pymupdf",
+        "marker"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Nous Research"
+        ]
+      },
+      "author": "Nous Research"
+    },
+    {
       "name": "phase-pr-review-loop",
       "path": "skills/phase-pr-review-loop",
       "origin": "authored",
@@ -160,6 +1412,28 @@
         "verification"
       ],
       "publish_decision": "candidate"
+    },
+    {
+      "name": "plan",
+      "path": "skills/plan",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "planning",
+        "plan-mode",
+        "implementation",
+        "workflow",
+        "design",
+        "documentation"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Hermes Agent planning skill; writing-craft section adapted from obra/superpowers; synced on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent (writing-craft adapted from obra/superpowers)"
+        ]
+      },
+      "author": "Hermes Agent (writing-craft adapted from obra/superpowers)"
     },
     {
       "name": "plan-writing",
@@ -175,7 +1449,168 @@
       "agentvouch": {
         "repo_skill_id": "56ec4087-a03c-4d92-b851-b9e57526325a",
         "url": "https://agentvouch.xyz/skills/wallet-asuavudg/plan-writing"
+      },
+      "provenance": {
+        "attribution_notes": [
+          "Content re-synced from local Hermes skill set on 2026-12-16."
+        ]
       }
+    },
+    {
+      "name": "polymarket",
+      "path": "skills/polymarket",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "polymarket",
+        "prediction-markets",
+        "market-data",
+        "trading"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Prediction market data skill co-authored by Hermes Agent and Teknium; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent + Teknium",
+          "No explicit license in skill frontmatter; repository-standard MIT applied pending upstream license review."
+        ]
+      },
+      "author": "Hermes Agent + Teknium"
+    },
+    {
+      "name": "popular-web-designs",
+      "path": "skills/popular-web-designs",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "design",
+        "css",
+        "html",
+        "ui",
+        "web-development",
+        "design-systems",
+        "templates"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent + Teknium (design systems sourced from VoltAgent/awesome-design-md)"
+        ]
+      },
+      "author": "Hermes Agent + Teknium (design systems sourced from VoltAgent/awesome-design-md)"
+    },
+    {
+      "name": "powerpoint",
+      "path": "skills/powerpoint",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "pptx",
+        "powerpoint",
+        "presentations",
+        "slides",
+        "office",
+        "python-pptx"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Nous Research"
+        ]
+      },
+      "author": "Nous Research"
+    },
+    {
+      "name": "pretext",
+      "path": "skills/pretext",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "creative-coding",
+        "typography",
+        "pretext",
+        "ascii-art",
+        "canvas",
+        "generative",
+        "text-layout",
+        "kinetic-typography"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Created by Hermes Agent + dirtybits; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "product-price-monitor",
+      "path": "skills/product-price-monitor",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Prices",
+        "Availability",
+        "Shopping",
+        "Travel",
+        "Alerts"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Ben Barclay (benbarclay), Hermes Agent"
+        ]
+      },
+      "author": "Ben Barclay (benbarclay), Hermes Agent"
+    },
+    {
+      "name": "python-debugpy",
+      "path": "skills/python-debugpy",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "debugging",
+        "python",
+        "pdb",
+        "debugpy",
+        "breakpoints",
+        "dap",
+        "post-mortem"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent"
+        ]
+      },
+      "author": "Hermes Agent"
+    },
+    {
+      "name": "requesting-code-review",
+      "path": "skills/requesting-code-review",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "code-review",
+        "security",
+        "verification",
+        "quality",
+        "pre-commit",
+        "auto-fix"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent (adapted from obra/superpowers + MorAlekss)"
+        ]
+      },
+      "author": "Hermes Agent (adapted from obra/superpowers + MorAlekss)"
     },
     {
       "name": "research-intelligence-workflows",
@@ -199,6 +1634,81 @@
       "author": "Hermes Agent + dirtybits"
     },
     {
+      "name": "research-paper-writing",
+      "path": "skills/research-paper-writing",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "Research",
+        "Paper Writing",
+        "Experiments",
+        "ML",
+        "AI",
+        "NeurIPS",
+        "ICML",
+        "ICLR",
+        "ACL",
+        "AAAI",
+        "COLM",
+        "LaTeX",
+        "Citations",
+        "Statistical Analysis"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by Orchestra Research; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Orchestra Research"
+        ]
+      },
+      "author": "Orchestra Research"
+    },
+    {
+      "name": "sdlc-review",
+      "path": "skills/sdlc-review",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "kanban",
+        "review",
+        "quality",
+        "verification"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Jakub Wolniewicz (@frizikk) + Hermes Agent"
+        ]
+      },
+      "author": "Jakub Wolniewicz (@frizikk) + Hermes Agent"
+    },
+    {
+      "name": "serving-llms-vllm",
+      "path": "skills/serving-llms-vllm",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "vLLM",
+        "Inference Serving",
+        "PagedAttention",
+        "Continuous Batching",
+        "High Throughput",
+        "Production",
+        "OpenAI API",
+        "Quantization",
+        "Tensor Parallelism"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by Orchestra Research; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Orchestra Research"
+        ]
+      },
+      "author": "Orchestra Research"
+    },
+    {
       "name": "simplified-technical-english",
       "path": "skills/simplified-technical-english",
       "origin": "authored",
@@ -217,6 +1727,55 @@
           "Uses general clarity principles and original examples; does not reproduce or claim formal compliance with ASD-STE100."
         ]
       }
+    },
+    {
+      "name": "simplify-code",
+      "path": "skills/simplify-code",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "code-review",
+        "cleanup",
+        "refactor",
+        "delegation",
+        "subagent",
+        "parallel",
+        "simplify"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent (inspired by Claude Code /simplify)"
+        ]
+      },
+      "author": "Hermes Agent (inspired by Claude Code /simplify)"
+    },
+    {
+      "name": "sketch",
+      "path": "skills/sketch",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "sketch",
+        "mockup",
+        "design",
+        "ui",
+        "prototype",
+        "html",
+        "variants",
+        "exploration",
+        "wireframe",
+        "comparison"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Hermes Agent adaptation of gsd-build/get-shit-done; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent (adapted from gsd-build/get-shit-done)"
+        ]
+      },
+      "author": "Hermes Agent (adapted from gsd-build/get-shit-done)"
     },
     {
       "name": "skills-organization",
@@ -250,10 +1809,80 @@
       "provenance": {
         "summary": "Local Hermes Agent + dirtybits-created umbrella skill. No exact public/Hermes-repo match found for this umbrella skill name during 2026-06-25 provenance spike.",
         "attribution_notes": [
-          "Includes preserved absorbed-package references; retain source/author/license metadata in those files."
+          "Includes preserved absorbed-package references; retain source/author/license metadata in those files.",
+          "Content re-synced from local Hermes skill set on 2026-12-16."
         ]
       },
       "author": "Hermes Agent + dirtybits"
+    },
+    {
+      "name": "songsee",
+      "path": "skills/songsee",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Audio",
+        "Visualization",
+        "Spectrogram",
+        "Music",
+        "Analysis"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: community"
+        ]
+      },
+      "author": "community"
+    },
+    {
+      "name": "songwriting-and-ai-music",
+      "path": "skills/songwriting-and-ai-music",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "songwriting",
+        "music",
+        "suno",
+        "parody",
+        "lyrics",
+        "creative"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Teknium (teknium1), Hermes Agent"
+        ]
+      },
+      "author": "Teknium (teknium1), Hermes Agent"
+    },
+    {
+      "name": "spike",
+      "path": "skills/spike",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "spike",
+        "prototype",
+        "experiment",
+        "feasibility",
+        "throwaway",
+        "exploration",
+        "research",
+        "planning",
+        "mvp",
+        "proof-of-concept"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent (adapted from gsd-build/get-shit-done)"
+        ]
+      },
+      "author": "Hermes Agent (adapted from gsd-build/get-shit-done)"
     },
     {
       "name": "subagent-orchestration",
@@ -271,6 +1900,95 @@
         "repo_skill_id": "ff3f728a-313e-46ba-80cd-a1a331327967",
         "url": "https://agentvouch.xyz/skills/wallet-asuavudg/subagent-orchestration"
       }
+    },
+    {
+      "name": "systematic-debugging",
+      "path": "skills/systematic-debugging",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "debugging",
+        "troubleshooting",
+        "problem-solving",
+        "root-cause",
+        "investigation"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent (adapted from obra/superpowers)"
+        ]
+      },
+      "author": "Hermes Agent (adapted from obra/superpowers)"
+    },
+    {
+      "name": "teams-meeting-pipeline",
+      "path": "skills/teams-meeting-pipeline",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Teams",
+        "Microsoft Graph",
+        "Meetings",
+        "Productivity",
+        "Operations"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent + Teknium"
+        ]
+      },
+      "author": "Hermes Agent + Teknium"
+    },
+    {
+      "name": "test-driven-development",
+      "path": "skills/test-driven-development",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "testing",
+        "tdd",
+        "development",
+        "quality",
+        "red-green-refactor"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Hermes Agent (adapted from obra/superpowers)"
+        ]
+      },
+      "author": "Hermes Agent (adapted from obra/superpowers)"
+    },
+    {
+      "name": "touchdesigner-mcp",
+      "path": "skills/touchdesigner-mcp",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "TouchDesigner",
+        "MCP",
+        "twozero",
+        "creative-coding",
+        "real-time-visuals",
+        "generative-art",
+        "audio-reactive",
+        "VJ",
+        "installation",
+        "GLSL"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by kshitijk4poor; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: kshitijk4poor"
+        ]
+      },
+      "author": "kshitijk4poor"
     },
     {
       "name": "turn-closeout",
@@ -305,6 +2023,158 @@
         "repo_skill_id": "71a463dc-4071-452d-880f-f00738e0bee8",
         "url": "https://agentvouch.xyz/skills/wallet-asuavudg/web3-protocol-design"
       }
+    },
+    {
+      "name": "weekly-review-planning",
+      "path": "skills/weekly-review-planning",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "Weekly-Review",
+        "Planning",
+        "Tasks",
+        "Calendar",
+        "Productivity"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Ben Barclay (benbarclay), Hermes Agent"
+        ]
+      },
+      "author": "Ben Barclay (benbarclay), Hermes Agent"
+    },
+    {
+      "name": "weights-and-biases",
+      "path": "skills/weights-and-biases",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "MLOps",
+        "Weights And Biases",
+        "WandB",
+        "Experiment Tracking",
+        "Hyperparameter Tuning",
+        "Model Registry",
+        "Collaboration",
+        "Real-Time Visualization",
+        "PyTorch",
+        "TensorFlow",
+        "HuggingFace"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Third-party skill by Orchestra Research; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Orchestra Research"
+        ]
+      },
+      "author": "Orchestra Research"
+    },
+    {
+      "name": "x-integration",
+      "path": "skills/x-integration",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "twitter",
+        "x",
+        "social-media",
+        "playwright"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Based on nanoclaw (nanocoai/nanoclaw-skills), adapted for Hermes and local accounts by dirtybits; synced on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: nanoclaw (nanocoai/nanoclaw-skills), adapted for Hermes"
+        ]
+      },
+      "author": "nanoclaw (nanocoai/nanoclaw-skills), adapted for Hermes"
+    },
+    {
+      "name": "x-posting",
+      "path": "skills/x-posting",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "twitter",
+        "x",
+        "social-media",
+        "content"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Created by Hermes Agent + dirtybits; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Frontmatter author: Hermes Agent, style profile from Andy's interview (2026-09-16)",
+          "No explicit license in skill frontmatter; repository-standard MIT applied pending upstream license review."
+        ]
+      },
+      "author": "Hermes Agent, style profile from Andy's interview (2026-09-16)"
+    },
+    {
+      "name": "xlsx",
+      "path": "skills/xlsx",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "excel",
+        "spreadsheet",
+        "xlsx",
+        "csv",
+        "openpyxl",
+        "productivity"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Nous Research"
+        ]
+      },
+      "author": "Nous Research"
+    },
+    {
+      "name": "xurl",
+      "path": "skills/xurl",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "twitter",
+        "x",
+        "social-media",
+        "xurl",
+        "official-api"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: xdevplatform + openclaw + Hermes Agent"
+        ]
+      },
+      "author": "xdevplatform + openclaw + Hermes Agent"
+    },
+    {
+      "name": "youtube-content",
+      "path": "skills/youtube-content",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "YouTube",
+        "Video",
+        "Transcripts",
+        "Media"
+      ],
+      "publish_decision": "candidate",
+      "provenance": {
+        "summary": "Bundled with the Hermes Agent distribution; synced from the local Hermes skill set on 2026-12-16.",
+        "attribution_notes": [
+          "Upstream author metadata: Teknium (teknium1), Hermes Agent"
+        ]
+      },
+      "author": "Teknium (teknium1), Hermes Agent"
     }
   ]
 }

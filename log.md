@@ -12,3 +12,7 @@
 ## 2026-06-30
 
 - Added `npm-publish`, a release workflow skill for npm workspace publishing, dist-tags, 2FA, tarball smoke tests, security-guarded verification, and common npm publish/install failure modes.
+## 2026-12-16
+
+- Synced the full local Hermes Agent skill set into this repository: 83 new skill packages added, 3 existing skills refreshed from their local copies.
+- New skills carry provenance metadata: `hermes-bundled` for packages shipped with the Hermes Agent distribution, `authored` for Hermes Agent + dirtybits-created skills. All new entries are `candidate` for AgentVouch publication until provenance and license are reviewed.
