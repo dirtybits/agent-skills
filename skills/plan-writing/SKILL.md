@@ -8,6 +8,7 @@ tags: ["planning", "documentation", "project-management"]
 timestamp: "2026-06-22T19:13:38Z"
 okf_version: "0.1"
 license: MIT
+
 ---
 
 # Plan Writing
