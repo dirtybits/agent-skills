@@ -1,4 +1,4 @@
 interface:
   display_name: "Simplified Technical English"
-  short_description: "Write clear labels, instructions, and branch names"
-  default_prompt: "Use $simplified-technical-english to revise this technical text for clear labels, short instructions, and explicit branch names."
+  short_description: "Clarify technical steps, labels, and measurements"
+  default_prompt: "Use $simplified-technical-english to rewrite this explanation with descriptive names, clear steps, and explicit stop conditions while preserving exact identifiers."

@@ -213,9 +213,9 @@
       ],
       "publish_decision": "candidate",
       "provenance": {
-        "summary": "Original dirtybits-authored guidance informed by the public Simplified Technical English overview.",
+        "summary": "Original dirtybits guidance informed by Part 1 of ASD-STE100 Issue 9 and the Simplified Technical English overview.",
         "attribution_notes": [
-          "Uses general clarity principles and original examples; does not reproduce or claim formal compliance with ASD-STE100."
+          "Uses original examples for software procedures, measurements and labels. The skill does not reproduce the dictionary or claim formal ASD-STE100 compliance."
         ]
       }
     },
