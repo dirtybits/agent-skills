@@ -187,13 +187,14 @@
         "papers",
         "markets",
         "feeds",
-        "workflow"
+        "workflow",
+        "benchmarks"
       ],
       "publish_decision": "candidate-with-attribution",
       "provenance": {
-        "summary": "Local Hermes Agent + dirtybits-created umbrella skill. No exact public/Hermes-repo match found for this umbrella skill name during 2026-06-25 provenance spike.",
+        "summary": "The repository records the Hermes Agent and dirtybits consolidation in commit fcccab6 on 2026-06-25.",
         "attribution_notes": [
-          "Includes third-party/adapted absorbed packages including blogwatcher and research-paper-writing; retain source/author/license metadata in those files."
+          "Retain component authorship and license notices. The archived packages credit Hermes Agent, JulienTant and Hyaxia, Andrej Karpathy's LLM Wiki pattern, Teknium, and Orchestra Research."
         ]
       },
       "author": "Hermes Agent + dirtybits"
