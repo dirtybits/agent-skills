@@ -5,7 +5,7 @@ title: "Simplified Technical English"
 description: "Use when writing or reviewing technical explanations in documentation, procedures, test plans, handoffs, and chat. Also use for tables, UI labels, issue and PR titles, and Git branch names. Explain who does what, how a system makes a decision, what a value measures, and when to stop. Preserve exact identifiers."
 resource: "https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf"
 tags: [documentation, technical-writing, naming, git, workflow]
-timestamp: "2026-12-24T19:00:31Z"
+timestamp: "2026-12-24T19:07:44Z"
 okf_version: "0.1"
 license: MIT
 ---
@@ -21,6 +21,7 @@ the text. Apply this to short replies and follow-ups too. Keep chat natural.
   definitions, formulas, and exceptions before expanding shorthand.
 - Distinguish proposals, requirements, capabilities, and observations. “The client can
   retry” does not tell you whether the client retried a particular request.
+- State what an approval, test, flag, or status permits and what it does not permit.
 - In a review, quote the unclear phrase. Explain what the reader cannot tell from it.
   Give a replacement when the source supports one. Otherwise, identify the missing fact
   or ask a focused question. Never guess the actor, cause, threshold, or stop condition.
@@ -88,9 +89,8 @@ For “run the preflight,” name the checks or link to the exact checklist. For
 name the system and the signal that ends the wait. For “add one,” say what counts as one
 and when to count it. Preserve timeouts, failure actions, and rollback instructions.
 
-Keep required steps out of notes. State what an approval or status permits. For a safety
-instruction, preserve the risk label. Give the condition or command first. Then explain
-the hazard or consequence.
+Keep required steps out of notes. For a safety instruction, preserve the risk label.
+Give the condition or command first. Then explain the hazard or consequence.
 
 ### Example of a streaming retry
 
@@ -156,6 +156,7 @@ lowest score means the lowest price.
 Check the repository instructions first. Follow any required namespace and format.
 Otherwise, use `<change-type>/<specific-topic>`. Name the affected behavior in lowercase
 words separated by hyphens, as in `fix/wallet-connect-button-handling`.
+Avoid vague topics such as `updates` or `misc-work`.
 
 Use `fix/` for defects, `feat/` for new capabilities, `docs/` for documentation only,
 and `test/` for tests only. Use `refactor/` for code changes that preserve behavior,
