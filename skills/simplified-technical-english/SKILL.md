@@ -2,58 +2,79 @@
 type: Skill
 name: simplified-technical-english
 title: "Simplified Technical English"
-description: "Use when writing or reviewing technical explanations in chat, handoffs, test plans, procedures, documentation, tables, UI labels, issue and PR titles, or Git branch names. Replace ambiguous shorthand with descriptive names at the point of use. Explain what each step does, what each measurement represents, and when to stop. Preserve exact technical identifiers."
+description: "Use when writing or reviewing technical explanations in documentation, procedures, test plans, handoffs, and chat. Also use for tables, UI labels, issue and PR titles, and Git branch names. Explain who does what, how a system makes a decision, what a value measures, and when to stop. Preserve exact identifiers."
 resource: "https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf"
 tags: [documentation, technical-writing, naming, git, workflow]
-timestamp: "2026-12-18T19:19:42Z"
+timestamp: "2026-12-24T19:00:31Z"
 okf_version: "0.1"
 license: MIT
 ---
 
 # Simplified Technical English
 
-Write for a reader who joins the conversation at this step. Name the object of each action
-and what distinguishes it. Apply this to short replies and follow-ups as well as documents.
+Write for someone who starts reading here. Make the meaning clear before you shorten
+the text. Apply this to short replies and follow-ups too. Keep chat natural.
+
+## Establish the meaning
+
+- Check who does what, under which conditions, and with what result. Read the nearby
+  definitions, formulas, and exceptions before expanding shorthand.
+- Distinguish proposals, requirements, capabilities, and observations. “The client can
+  retry” does not tell you whether the client retried a particular request.
+- In a review, quote the unclear phrase. Explain what the reader cannot tell from it.
+  Give a replacement when the source supports one. Otherwise, identify the missing fact
+  or ask a focused question. Never guess the actor, cause, threshold, or stop condition.
+
+## Separate descriptions from instructions
+
+**Descriptions** explain what happens. Name the person or system that acts. Give one idea
+per sentence. Start each paragraph with its topic. Repeat key terms to connect related ideas.
+If the source says how a change affects a result, give the direction of the change.
+
+**Instructions** tell the reader what to do. Name the action and its object. Give one
+command per sentence unless the actions must occur at the same time. If the reader needs
+a condition before acting, put it first, followed by a comma. Describe the expected result
+in a separate sentence.
+
+| Purpose | Example |
+| --- | --- |
+| Describe automatic behavior | If verification fails, the server pauses the deployment. |
+| Give the operator an instruction | If verification fails, pause the deployment. |
+
+Use the Issue 9 limits when you edit technical documentation. Allow up to 20 words per
+sentence in a procedure and 25 in a description. Limit each descriptive paragraph to
+one topic and six sentences. Split long sentences or use lists. Keep essential details.
 
 ## Use descriptive names throughout
 
-- Prefer the purpose or event over a letter, number, or position. Write `the retry request`
-  and `the token count after the retry`. Replacing `B` with `the second request` still makes the
-  reader reconstruct the sequence.
-- Do not invent aliases or acronyms for convenience. Even after a definition, keep using the
-  descriptive name in steps, headings, tables, and summaries. Step numbers can show order.
-  When naming a new field, prefer `tokens_after_retry` over `C2`.
-- If readers need a code to find a record or operate a system, put the meaning next to the
-  code. For example, write “the end-of-stream marker `[DONE]`.” Preserve commands, field names,
-  environment variables, formulas, protocol values, and external identifiers exactly.
-- When `it`, `this`, `the count`, or `the window` could mean two things, repeat the specific noun.
-  Distinguish a request from its response, a count of attempts from a count of tokens, and a
-  time interval from an application window.
-- Check the source before expanding shorthand. If the meaning is missing, flag the specific
-  gap or ask a focused question such as “Which counter should I record after the retry?”
-  Do not invent an object, threshold, or stop condition.
+- Name a request by purpose and a measurement by event. Write `the retry request` and
+  `the token count after the retry`. Even `the second request` makes readers reconstruct the sequence.
+- Use one term for one meaning. Follow the specification or interface. Keep that term in
+  steps, headings, tables, and summaries. Do not invent aliases or acronyms. For a new
+  field, prefer `tokens_after_retry` over `C2`.
+- Preserve commands, field names, environment variables, formulas, protocol values, and external
+  identifiers exactly. Put the meaning beside each required code, as in “the end-of-stream marker
+  `[DONE]`.” If `C2` is undefined, check what it measures and when to record it.
+- If `it`, `this`, or `the count` could mean two things, repeat the specific noun. Distinguish a
+  request from its response and a count of attempts from a count of tokens.
+- Rephrase groups of more than three words that act as one noun. For example, change
+  “backup file storage location” to “location of the backup files.” Give official technical
+  names in full on first use.
 
-## Core rules
+## Use direct language
 
-1. **Name the topic where the reader needs it.** A standalone heading, link, or status must make
-   sense on its own. In a table, let the title and headers supply shared context.
-2. **Use one term for one meaning.** Choose a familiar term and use it consistently. Do not switch
-   between synonyms such as `report`, `claim`, and `dispute` unless they identify different objects.
-3. **Use one topic per paragraph.** Split mixed requirements, explanations, and exceptions into
-   separate paragraphs or lists.
-4. **Give one command per sentence.** Keep actions together only when they must occur at the
-   same time. Use active voice and name the actor when ownership matters.
-5. **Put the condition before the action.** For example, `If verification fails, keep the deployment paused.`
-6. **Keep instructions short.** Aim for 20 words or fewer per sentence in a procedure.
-   Split long steps before cutting words that identify the object, timing, or condition.
-7. **Use vertical lists for complex information.** Put each condition, action, or result on its own
-   line.
-8. **State limits explicitly.** Say what an approval, test, flag, or status permits and what it
-   does not permit.
+- Remove unnecessary words and sentences without changing the technical meaning.
+- Use active voice. If the actor is unknown, a description can use passive voice.
+  “The file was deleted” does not establish that the user deleted it.
+- Use a verb for the action. Change “perform a comparison of the prices” to “compare the prices.”
+- Replace idioms and metaphors with the operation or result. If a simpler word leaves
+  the meaning unclear, rewrite the sentence. Keep articles, nouns, and verbs that complete
+  the sentence. In technical documentation, write contractions in full.
 
 ## Labels
 
-Lead with the topic. Add a required reference where readers need to look it up.
+Make a heading, link, or status clear on its own. Lead with the topic. Add a required
+reference where readers need to look it up.
 
 | Purpose | Label |
 | --- | --- |
@@ -61,24 +82,27 @@ Lead with the topic. Add a required reference where readers need to look it up.
 | Report a status | Base Sepolia deployment paused |
 | Link to a numbered requirement | Emergency pause and role custody (Base Mainnet requirement `A3`) |
 
-## Instructions
+## Write a procedure
 
 For “run the preflight,” name the checks or link to the exact checklist. For “wait for idle,”
 name the system and the signal that ends the wait. For “add one,” say what counts as one
-and when to count it. Give the expected result. Preserve timeouts, failure actions, and rollback
-instructions.
+and when to count it. Preserve timeouts, failure actions, and rollback instructions.
+
+Keep required steps out of notes. State what an approval or status permits. For a safety
+instruction, preserve the risk label. Give the condition or command first. Then explain
+the hazard or consequence.
 
 ### Example of a streaming retry
 
 “Send B, read it to `[DONE]`, and take snapshot C2” hides which request to send and what to
-record. In this example, a client cancelled a streaming request. The test counts failed
+record. In this example, a client canceled a streaming request. The test counts failed
 attempts too. The server has 60 seconds to become idle after the retry.
 
 1. Check that the server still runs the configured model.
 2. Check that the server reports no active requests.
 3. If either check fails or the result is unknown, stop the test.
 4. Immediately before sending the retry, add one to the number of requests attempted in this test.
-5. Resend the cancelled request with the same `Idempotency-Key` header value.
+5. Resend the canceled request with the same `Idempotency-Key` header value.
 6. Read the retry response until you receive the end-of-stream marker `[DONE]`.
 7. If the stream ends without `[DONE]`, stop the test.
 8. Wait up to 60 seconds for the server to report no active requests.
@@ -86,15 +110,33 @@ attempts too. The server has 60 seconds to become idle after the retry.
 10. Record the server’s running total of generated tokens after the retry.
 11. Record the end time of the test in UTC.
 
-### Explain a calculation
+## Explain a calculation
 
 Name the quantity, unit, and event for each reading. Explain what the result means, even
 when readers need the original formula. For example, a standalone `C2 − C1` leaves both
 readings unexplained.
 
-> The server’s running total rose from 1,200 generated tokens before the retry to 1,245 tokens after the retry.
-> The increase was 45 tokens (1,245 − 1,200). Attribute those tokens to the retry only if
-> the counter did not reset and no other request contributed.
+> The server’s counter showed 1,200 generated tokens before the retry and 1,245 after the retry.
+> The increase was 45 tokens (1,245 − 1,200). That count represents the retry only if
+> the counter did not reset and no other request contributed tokens.
+
+## Explain how a system makes a decision
+
+Name the options that qualify. Separate the rules that exclude options from the factors
+that affect their rank. Explain how the system combines those factors and selects an option.
+If the source mentions a score without defining it, flag the gap. Do not assume that the
+lowest score means the lowest price.
+
+“The best deal wins” hides the selection rule. In this example, the formula is
+`score = price + 2 × delivery_days`. The delivery time affects only the score.
+
+> The order system compares only offers for items in stock. To calculate each score,
+> the system adds $2 to the quoted price for each day until delivery.
+> The system selects the offer with the lowest score.
+>
+> A $20 offer with delivery in three days has a score of $26.
+> A $22 offer with delivery in one day has a score of $24.
+> The system selects the $22 offer. The buyer pays $22.
 
 ## Tables and decision summaries
 
@@ -111,59 +153,61 @@ readings unexplained.
 
 ## Git branch names
 
-Inspect the repository instructions before creating a branch. Follow a required namespace or branch
-format when one exists.
+Check the repository instructions first. Follow any required namespace and format.
+Otherwise, use `<change-type>/<specific-topic>`. Name the affected behavior in lowercase
+words separated by hyphens, as in `fix/wallet-connect-button-handling`.
 
-If the repository leaves the format open, use the change type and topic.
+Use `fix/` for defects, `feat/` for new capabilities, `docs/` for documentation only,
+and `test/` for tests only. Use `refactor/` for code changes that preserve behavior,
+`ci/` for builds or automation, and `chore/` for other maintenance.
 
-```text
-<change-type>/<specific-topic>
-```
-
-Select the change type that describes the work.
-
-- `fix/` for a defect or incorrect behavior.
-- `feat/` for a new user or system capability.
-- `docs/` for documentation-only work.
-- `refactor/` for a behavior-preserving code restructure.
-- `test/` for test-only work.
-- `ci/` for build or automation changes.
-- `chore/` for maintenance that does not fit another type.
-
-Use a short kebab-case topic that names the affected behavior, such as
-`fix/wallet-connect-button-handling`, `docs/base-sepolia-gate-labels`, or
-`feat/stripe-walletless-purchases`. Avoid vague topics such as `updates` or `misc-work`.
-
-If the environment requires an agent namespace, keep the type and topic after the namespace,
-as in `codex/fix/wallet-connect-button-handling`. Do not use an agent name, ticket number,
-phase number, or acronym as the only topic.
+Keep the type and topic after any required prefix, as in `codex/fix/wallet-connect-button-handling`.
+An agent name, ticket number, phase number, or acronym alone does not identify the change.
 
 ## Review the result
 
-1. Read a step from the middle without the earlier chat or a separate legend. Read a table
-   cell with its headers. Can the reader tell what to do, what the value measures, and when to stop?
+1. Read a step from the middle without the notes or earlier chat. Can the reader tell
+   what to do, what to expect, and when to stop?
 2. Hide the codes and step numbers. If two items now look identical, name what distinguishes
    them. Restore required identifiers beside their meanings.
-3. Check that each term has one meaning throughout. For a branch, verify the change type,
+3. Cover the formula. Can the reader explain what the system compares and why it selects
+   one option? Check the explanation against a worked example. Read each table value with
+   its row and column headings.
+4. Check that each term has one meaning throughout. For a branch, verify the change type,
    topic, and repository naming rules.
-4. Compare the revision with the source. Preserve the order of events, values, units, code
-   identifiers, safety limits, and approval boundaries. Report contradictory instructions.
+5. Compare the revision with the source. Preserve the actor, order of events, values, units,
+   identifiers, safety limits, and approval boundaries. Report contradictions separately.
 
-## Sources and scope
+## Scope and formal reviews
 
-This skill adapts selected principles from [ASD-STE100 Issue 9, Part 1](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf).
-The guidance for chat, labels, measurements, and Git is a local application of those principles.
-Use the [overview of Simplified Technical English](https://en.wikipedia.org/wiki/Simplified_Technical_English)
-for background. These checks alone do not establish formal compliance. For a compliance review,
-use the requested edition’s full rules and dictionary.
+This skill adapts selected rules from [ASD-STE100 Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf).
+The software examples and the advice for chat, labels, decisions, tables, and Git are local
+applications. The [overview of Simplified Technical English](https://en.wikipedia.org/wiki/Simplified_Technical_English)
+gives background.
+
+For a formal review, use the full rules and dictionary of the requested edition.
+This skill alone cannot establish compliance. Report any checks you could not complete.
+
+- Check the approved meaning, part of speech, and form of each dictionary word in context.
+  A listed alternative can require a change to the whole sentence.
+- Check technical nouns and verbs against the categories in Section 1.
+- Use the counting rules in Section 8. For example, `60 seconds` counts as one word.
 
 ## Citations
 
-- [Rules 1.8–1.11](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=45)
-  cover the choice and consistent use of technical names.
-- [Rules 4.1–4.3](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=77)
-  and [5.1–5.4](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=87)
-  cover sentence structure, lists, commands, and conditions.
-- [Rule 9.4](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=122)
-  addresses consistent wording. [Recommendations GR-3 and GR-4](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=125)
+- [Section 1](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=45) and the
+  [Part 2 dictionary guide](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=131)
+  explain how to check words and technical terms.
+- [Rules 2.1–2.2](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=63),
+  [3.6–3.7](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=71), and
+  [4.1–4.5](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=77)
+  cover long names, actions, and sentence structure.
+- [Section 5](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=87) covers
+  procedures and notes. [Section 6](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=95)
+  covers descriptions and paragraphs.
+- [Section 7](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=103) covers safety
+  instructions. [Section 8](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=107)
+  covers punctuation and word counts.
+- [Section 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=115) covers
+  sentence revisions and consistent wording. [Recommendations GR-3 and GR-4](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=125)
   address ambiguous pronouns.

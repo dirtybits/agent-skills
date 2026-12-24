@@ -1,4 +1,4 @@
 interface:
   display_name: "Simplified Technical English"
-  short_description: "Clarify technical steps, labels, and measurements"
-  default_prompt: "Use $simplified-technical-english to rewrite this explanation with descriptive names, clear steps, and explicit stop conditions while preserving exact identifiers."
+  short_description: "Clarify technical decisions, steps, and measurements"
+  default_prompt: "Use $simplified-technical-english to rewrite this document so readers can tell what the system does, why it does it, and what they need to do. Preserve the facts and exact identifiers."
