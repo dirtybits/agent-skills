@@ -220,6 +220,20 @@
       }
     },
     {
+      "name": "simplified-technical-project",
+      "path": "skills/simplified-technical-project",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "planning",
+        "mvp",
+        "scope",
+        "backlog",
+        "project-management"
+      ],
+      "publish_decision": "candidate"
+    },
+    {
       "name": "skills-organization",
       "path": "skills/skills-organization",
       "origin": "authored",
