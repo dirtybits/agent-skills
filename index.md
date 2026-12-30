@@ -3,7 +3,7 @@ okf_version: "0.1"
 type: Index
 title: Agent Skills Knowledge Bundle
 description: OKF-inspired index for dirtybits AgentVouch skill packages.
-timestamp: "2026-12-30T18:12:32Z"
+timestamp: "2026-12-30T18:23:34Z"
 ---
 
 # Agent Skills Knowledge Bundle

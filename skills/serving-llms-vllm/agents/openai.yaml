@@ -1,0 +1,4 @@
+interface:
+  display_name: "vLLM Serving"
+  short_description: "Deploy and tune vLLM with workload measurements"
+  default_prompt: "Use $serving-llms-vllm to check this serving configuration, verify one request, and compare performance against the baseline."

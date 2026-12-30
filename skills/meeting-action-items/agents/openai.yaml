@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meeting Action Items"
+  short_description: "Trace decisions and commitments to meeting notes"
+  default_prompt: "Use $meeting-action-items to extract decisions, owners, deadlines, and open questions from these notes with source references."

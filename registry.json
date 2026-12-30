@@ -3,6 +3,32 @@
   "agentvouch_author_wallet": "asuavUDGmrVHr4oD1b4QtnnXgtnEcBa8qdkfZz7WZgw",
   "skills": [
     {
+      "name": "dogfood",
+      "path": "skills/dogfood",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "qa",
+        "testing",
+        "browser",
+        "web",
+        "dogfood"
+      ],
+      "publish_decision": "candidate-with-attribution",
+      "provenance": {
+        "summary": "Local adaptation by dirtybits of the Hermes Agent skill dogfood 1.0.0.",
+        "source": "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/skills/software-development/dogfood/SKILL.md",
+        "license_sources": [
+          "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/LICENSE"
+        ],
+        "attribution_notes": [
+          "LICENSE.txt preserves the MIT notices for Nous Research.",
+          "The adaptation replaces Hermes browser commands with a portable testing procedure and a report template."
+        ]
+      },
+      "author": "Teknium (teknium1), Hermes Agent"
+    },
+    {
       "name": "ethereum-development",
       "path": "skills/ethereum-development",
       "origin": "authored",
@@ -18,6 +44,33 @@
         "dapp"
       ],
       "publish_decision": "candidate"
+    },
+    {
+      "name": "evaluating-llms-harness",
+      "path": "skills/evaluating-llms-harness",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "evaluation",
+        "benchmarking",
+        "lm-eval",
+        "model-quality"
+      ],
+      "publish_decision": "candidate-with-attribution",
+      "provenance": {
+        "summary": "Local adaptation by dirtybits of the Hermes Agent skill evaluating-llms-harness 1.0.1, based on Orchestra Research’s original.",
+        "source": "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/skills/mlops/evaluation/evaluating-llms-harness/SKILL.md",
+        "original_source": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/11-evaluation/lm-evaluation-harness/SKILL.md",
+        "license_sources": [
+          "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/LICENSE",
+          "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/LICENSE"
+        ],
+        "attribution_notes": [
+          "LICENSE.txt preserves the MIT notices for Claude AI Research Skills Contributors and Nous Research.",
+          "The adaptation separates small setup checks from full evaluations and compares task configurations and scores."
+        ]
+      },
+      "author": "Orchestra Research"
     },
     {
       "name": "financial-analysis",
@@ -120,6 +173,31 @@
       "publish_decision": "candidate"
     },
     {
+      "name": "meeting-action-items",
+      "path": "skills/meeting-action-items",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "meetings",
+        "action-items",
+        "follow-up",
+        "project-management"
+      ],
+      "publish_decision": "candidate-with-attribution",
+      "provenance": {
+        "summary": "Local adaptation by dirtybits of the Hermes Agent skill meeting-action-items 0.1.0.",
+        "source": "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/skills/productivity/meeting-action-items/SKILL.md",
+        "license_sources": [
+          "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/LICENSE"
+        ],
+        "attribution_notes": [
+          "LICENSE.txt preserves the MIT notices for Nous Research.",
+          "The adaptation keeps proposals separate from commitments and checks existing tracker records before writing."
+        ]
+      },
+      "author": "Ben Barclay (benbarclay), Hermes Agent"
+    },
+    {
       "name": "multi-agent-worktree-discipline",
       "path": "skills/multi-agent-worktree-discipline",
       "origin": "authored",
@@ -198,6 +276,33 @@
         ]
       },
       "author": "Hermes Agent + dirtybits"
+    },
+    {
+      "name": "serving-llms-vllm",
+      "path": "skills/serving-llms-vllm",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "vllm",
+        "inference",
+        "model-serving",
+        "performance"
+      ],
+      "publish_decision": "candidate-with-attribution",
+      "provenance": {
+        "summary": "Local adaptation by dirtybits of the Hermes Agent skill serving-llms-vllm 1.0.1, based on Orchestra Research’s original.",
+        "source": "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/skills/mlops/inference/serving-llms-vllm/SKILL.md",
+        "original_source": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/12-inference-serving/vllm/SKILL.md",
+        "license_sources": [
+          "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/LICENSE",
+          "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/LICENSE"
+        ],
+        "attribution_notes": [
+          "LICENSE.txt preserves the MIT notices for Claude AI Research Skills Contributors and Nous Research.",
+          "The adaptation adds an isolated serving check, matched workloads and rollback instructions."
+        ]
+      },
+      "author": "Orchestra Research"
     },
     {
       "name": "simplified-technical-english",

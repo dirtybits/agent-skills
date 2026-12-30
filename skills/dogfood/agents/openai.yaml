@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Application QA"
+  short_description: "Test user flows and document reproducible defects"
+  default_prompt: "Use $dogfood to test the main workflow in this web app and report reproducible defects with evidence."

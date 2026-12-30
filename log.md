@@ -15,3 +15,9 @@
 ## 2026-09-16
 
 - Added `x-integration`, a Playwright-based X (Twitter) posting skill adapted from the MIT-licensed nanoclaw x-integration plugin (nanocoai/nanoclaw-skills): post, like, reply, retweet, and quote via the user's real Chrome session, with multi-account isolation and headful setup.
+
+## 2026-12-30
+
+- Adapted `dogfood`, `meeting-action-items`, `serving-llms-vllm`, and `evaluating-llms-harness` from the [four selected skills in PR 7](https://github.com/dirtybits/agent-skills/pull/7).
+- Matched the four source packages to the [Hermes snapshot](https://github.com/NousResearch/hermes-agent/tree/f84ecd36071a83f3a56927b16643507079b74683/skills). Preserved the [Nous Research notice](https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/LICENSE) in each package and the [Orchestra Research project notice](https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/LICENSE) in both model skills.
+- Set all four entries to `candidate-with-attribution`. The AgentVouch publishing script skips them.

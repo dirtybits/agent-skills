@@ -1,0 +1,4 @@
+interface:
+  display_name: "Language Model Evaluation Harness"
+  short_description: "Compare model quality on reproducible benchmarks"
+  default_prompt: "Use $evaluating-llms-harness to compare these models with the same tasks, prompts, and scoring rules."
