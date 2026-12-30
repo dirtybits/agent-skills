@@ -2,101 +2,74 @@
 type: Skill
 name: x-integration
 title: "X (Twitter) Integration"
-description: Post tweets, like, reply, retweet, and quote-tweet by driving the user's real Chrome X session with Playwright. Use for posting to X without the paid API, when the user says "post a tweet", "reply to this tweet", "retweet", or "quote tweet".
+description: "Use when the user asks to publish a post, reply, quote, like, or repost on X (Twitter) through a signed-in Chrome profile. Verify the account and target before acting. Check the result before reporting success."
 resource: "https://github.com/dirtybits/agent-skills/tree/main/skills/x-integration"
 tags: ["twitter", "x", "social-media", "playwright", "automation"]
-timestamp: "2026-09-16T00:00:00Z"
+timestamp: "2026-12-30T18:12:00Z"
 okf_version: "0.1"
 license: MIT
 ---
 
 # X (Twitter) Integration
 
-Publish and engage on X by driving the user's real Chrome profile (real browser fingerprint, persistent login session) with Playwright. This avoids the paid X API for posting, which otherwise requires a $100+/month tier.
+## Before using an account
 
-Provenance: adapted from `nanocoai/nanoclaw-skills` (plugins/nanoclaw-skills/skills/x-integration), MIT-licensed by NanoCo.ai, for use outside the NanoClaw platform (standalone Hermes/agent environments on Linux).
+- If the user asks for a draft, return the draft and stop.
+- Confirm that the user authorized the account, action, target post, and exact text when applicable.
+  Ask only for missing details or approval. Apply this check to each action, including likes and reposts.
+- Use one private Chrome profile per account. Keep session data outside the repository.
+  Allow only the owner to sign in. Never request or copy passwords, cookies, or login codes.
+- Run one action at a time. If Chrome reports a profile lock, close that browser normally.
+  Leave the lock files in place.
 
-## Why browser automation instead of the API
+## Set up a profile
 
-- Posting via the official API is gated behind expensive tiers.
-- Headless bot browsers are fingerprinted and banned; a real user Chrome profile with a manually completed login is not.
-- One-time manual login; the session persists in the profile directory.
+Use Node.js 22 and Chrome on a desktop with a display. Copy this skill to a private
+working directory outside the checkout. Run the commands from that copy.
+Install the locked dependencies once with `npm ci --ignore-scripts`.
 
-## Setup
+1. Set `NANOCLAW_ROOT` to an absolute, private directory for the approved account.
+   Chrome stores its session under `data/x-browser-profile/` in this directory.
+2. Set `CHROME_PATH` to the Chrome executable. The default is the standard macOS path.
+   On Linux, use the owner's desktop session with `DISPLAY` set.
+3. Run `npx tsx scripts/setup.ts` in an interactive terminal.
+4. Have the owner sign in through Chrome and press Enter in the terminal.
+5. Check the displayed handle. Confirm it only if it matches the intended account.
 
-### 1. Copy the skill scripts
+Setup records the handle in `data/x-auth.json`. Repeat setup for an older profile
+whose file lacks the account handle. If the signed-in account changes, the scripts stop.
 
-The `scripts/` and `lib/` directories in this package are self-contained. Copy them (or the whole package) next to where the agent runs commands.
+## Run the approved action
 
-### 2. Install dependencies
+Pass one JSON object on standard input to `npx tsx scripts/<action>.ts`.
+Use the exact approved text. Pass JSON as data without inserting the text into a shell command.
 
-```bash
-npm install playwright tsx
-```
+| Script | Example input |
+| --- | --- |
+| `post.ts` | `{"content":"The release is ready."}` |
+| `reply.ts` | `{"tweetUrl":"https://x.com/user/status/123","content":"The fix is in the release."}` |
+| `quote.ts` | `{"tweetUrl":"https://x.com/user/status/123","comment":"This release includes the fix."}` |
+| `like.ts` | `{"tweetUrl":"https://x.com/user/status/123"}` |
+| `retweet.ts` | `{"tweetUrl":"https://x.com/user/status/123"}` |
 
-Use the system Chrome/Chromium via `CHROME_PATH` — do not run `npx playwright install`, which downloads a separate browser and is not needed.
+The scripts accept a post ID as a string or an HTTPS post link on X or Twitter.
+They reject blank text and text longer than 280 UTF-16 code units. X can apply
+additional limits. If the target is missing or ambiguous, stop and verify the link.
 
-### 3. Configure environment
+## Check the result
 
-| Variable | Required | Description |
-| --- | --- | --- |
-| `NANOCLAW_ROOT` | yes | Data root. Holds `data/x-browser-profile/` (Chrome profile with session cookies — sensitive) and `data/x-auth.json` (auth marker). Use a different root per X account. |
-| `CHROME_PATH` | yes | Absolute path to the Chrome/Chromium executable. |
-| `DISPLAY` | Linux only | X display to launch on (e.g. `:0`). Headful only; there is no headless mode by design. |
+- Read the JSON result and the exit status. A nonzero status indicates failure or an unconfirmed result.
+- For a post, reply, or quote, report the returned post URL only after confirmation.
+  The script checks the browser's submission, the new post ID, and the applicable parent or quoted post ID.
+- For a like or repost, report whether the requested action was already active or the control changed state.
+- If the result is uncertain, stop. Check the account for the action before considering another attempt.
+  A lost response can follow a successful submission. Never retry automatically.
 
-### 4. Authenticate (owner action)
+## Test without an account
 
-```bash
-npx tsx scripts/setup.ts
-```
+In the working copy, run `npx playwright install --only-shell chromium` and then `npm test`.
+Tests use a separate browser with simulated pages and responses. They do not use the owner's profile.
 
-This opens Chrome at x.com/login. **The account owner logs in manually** — the agent never types credentials. After the home feed is visible, the script prompt is answered with Enter and login is verified. Success writes `{"authenticated": true, ...}` to `<NANOCLAW_ROOT>/data/x-auth.json`.
-
-## Usage
-
-All scripts read one JSON object on stdin and print one JSON result line.
-
-```bash
-# Post
-echo '{"content":"Hello world!"}' | npx tsx scripts/post.ts
-
-# Like
-echo '{"tweetUrl":"https://x.com/user/status/123"}' | npx tsx scripts/like.ts
-
-# Reply
-echo '{"tweetUrl":"https://x.com/user/status/123","content":"Nice"}' | npx tsx scripts/reply.ts
-
-# Retweet (no comment)
-echo '{"tweetUrl":"https://x.com/user/status/123"}' | npx tsx scripts/retweet.ts
-
-# Quote-tweet
-echo '{"tweetUrl":"https://x.com/user/status/123","content":"my take"}' | npx tsx scripts/quote.ts
-```
-
-Success: `{"success":true,"message":"Tweet posted: ..."}`. A `success:false` result (login expired, over 280 chars, post button disabled) is final — fix the cause; do not blindly retry.
-
-## Multi-account
-
-Each X account gets its own `NANOCLAW_ROOT` (isolated profile + login). Never share a profile between accounts, and never run two accounts' scripts concurrently — X will see two sessions from one fingerprint acting at once.
-
-## Hard rules
-
-- Never post without explicit per-post user approval (draft → approve → post).
-- Login is the owner's action only; never type credentials.
-- 280-character limit is enforced by the scripts; threads are multiple sequential posts.
-- Keep volume human-plausible to avoid account action.
-
-## Pitfalls
-
-- **Login expired** (`X login expired` / `Could not verify login status`): re-run setup (step 4) with the same root.
-- **Chrome won't launch**: a zombie Chrome holding the profile blocks the lock files the scripts clean. Kill it first (`pkill -f <profile-dir>`), then remove `data/x-browser-profile/Singleton{Lock,Socket,Cookie}`.
-- **No display / headless CI**: will not work; this is headful by design.
-- **Selector drift**: X changes `data-testid` attributes over time. If a script fails on a missing element, diff the selectors in `scripts/*.ts` against the live DOM and patch the skill.
-
-## Files
-
-- [Skill definition](SKILL.md) - This entrypoint.
-- `scripts/setup.ts` - Interactive login (PTY; owner presses Enter when done).
-- `scripts/post.ts`, `scripts/like.ts`, `scripts/reply.ts`, `scripts/retweet.ts`, `scripts/quote.ts` - Actions.
-- `lib/browser.ts` - Shared utilities: persistent context, tweet navigation, content validation.
-- `lib/config.ts` - Chrome path, data dirs, timeouts, launch args.
+Adapted from NanoCo.ai's [NanoClaw skills](https://github.com/nanocoai/nanoclaw-skills)
+under the [MIT license](LICENSE.txt). The local version changes how the scripts
+verify accounts, select posts, and confirm actions.

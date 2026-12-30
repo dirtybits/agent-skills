@@ -335,7 +335,7 @@
       ],
       "publish_decision": "candidate-with-attribution",
       "provenance": {
-        "summary": "Hermes Agent + dirtybits adaptation of the MIT-licensed nanoclaw x-integration plugin (nanocoai/nanoclaw-skills, plugins/nanoclaw-skills/skills/x-integration) for standalone agent environments. Scripts and lib copied verbatim from upstream; SKILL.md rewritten as a platform-neutral OKF skill package."
+        "summary": "Hermes Agent and dirtybits adapted the MIT-licensed NanoCo.ai x-integration plugin from nanocoai/nanoclaw-skills (plugins/nanoclaw-skills/skills/x-integration). Local changes verify the account, target post and publication result."
       }
     }
   ]
