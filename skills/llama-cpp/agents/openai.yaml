@@ -1,0 +1,4 @@
+interface:
+  display_name: "llama.cpp Inference"
+  short_description: "Choose a GGUF model and check local llama.cpp inference"
+  default_prompt: "Use $llama-cpp to select a GGUF model for this machine and verify one local generation with llama.cpp."

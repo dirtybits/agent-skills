@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening a saved report</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: clamp(16px, 5vw, 72px);
+      background: #090f1c;
+      color: #eef5ff;
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main { max-width: 1120px; margin: auto; }
+    .kicker, .zone { font: 600 13px ui-monospace, monospace; letter-spacing: 1.6px; }
+    .kicker { color: #80dfd2; }
+    h1 { margin: 8px 0 24px; font-size: clamp(1.8rem, 4vw, 2.9rem); line-height: 1.15; }
+    figure { margin: 0; }
+    .canvas {
+      background: radial-gradient(#273650 0.8px, transparent 1px) 0 0 / 20px 20px, #0d1627;
+      border: 1px solid #33425b;
+      border-radius: 18px;
+      overflow: auto;
+    }
+    .canvas:focus-visible { outline: 3px solid #80dfd2; }
+    svg { display: block; }
+    .wide { width: 100%; }
+    .narrow { display: none; }
+    .boundary { fill: #162439; fill-opacity: .8; stroke: #95a9c8; stroke-dasharray: 7 5; }
+    .zone { fill: #c4d3e8; }
+    .node { fill: #101b2f; stroke: currentColor; stroke-width: 1.5; }
+    .icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+    .name { fill: #f8fafc; font-size: 20px; font-weight: 650; }
+    .detail { fill: #bfd0e6; font-size: 15px; }
+    .arrow { fill: none; stroke: #d1dbeb; stroke-width: 2; marker-end: url(#tip); }
+    .action { fill: #f1f5fc; font-size: 15px; font-weight: 550; }
+    figcaption { max-width: 74ch; margin: 20px 0; color: #c7d5e9; }
+    @media (max-width: 940px) {
+      .wide { display: none; }
+      .narrow { display: block; width: 100%; max-width: 380px; min-width: 286px; margin: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">EXAMPLE / REQUEST PATH</div>
+    <h1>Opening a saved report</h1>
+
+    <!-- Both layouts share the nodes and actions. Update the two routes together. -->
+    <svg width="0" height="0" aria-hidden="true">
+      <defs>
+        <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path fill="#d1dbeb" d="M0 0 10 5 0 10Z"/>
+        </marker>
+        <g id="client" color="#67d7fa">
+          <rect class="node" width="200" height="130" rx="13"/>
+          <g class="icon" transform="translate(20 20)">
+            <rect width="30" height="22" rx="3"/>
+            <path d="M0 7H30 M4 3.5H7 M10 3.5H13"/>
+          </g>
+          <text class="name" x="20" y="79">Browser</text>
+          <text class="detail" x="20" y="104">Report viewer</text>
+        </g>
+        <g id="api" color="#6de4bc">
+          <rect class="node" width="200" height="130" rx="13"/>
+          <path class="icon" d="M30 22 20 32 30 42 M42 22 52 32 42 42 M39 19 33 45"/>
+          <text class="name" x="20" y="79">Reports API</text>
+          <text class="detail" x="20" y="104">Read handler</text>
+        </g>
+        <g id="db" color="#bbabff">
+          <rect class="node" width="200" height="130" rx="13"/>
+          <g class="icon" transform="translate(35 24)">
+            <ellipse rx="15" ry="5"/>
+            <path d="M-15 0V18A15 5 0 0 0 15 18V0 M-15 9A15 5 0 0 0 15 9"/>
+          </g>
+          <text class="name" x="20" y="79">PostgreSQL</text>
+          <text class="detail" x="20" y="104">Saved reports</text>
+        </g>
+        <text class="action" id="request">HTTPS GET</text>
+        <text class="action" id="query">Read by ID</text>
+      </defs>
+    </svg>
+
+    <figure>
+      <div class="canvas" tabindex="0" role="region" aria-label="Report request diagram">
+        <svg class="wide" viewBox="0 0 960 300" role="img" aria-labelledby="wide-title wide-desc">
+          <title id="wide-title">Report lookup from left to right</title>
+          <desc id="wide-desc">The browser calls the Reports API. The API reads PostgreSQL. Both services run in the application network.</desc>
+          <rect class="boundary" x="340" y="30" width="590" height="240" rx="17"/>
+          <text class="zone" x="370" y="68">APPLICATION NETWORK</text>
+          <path class="arrow" d="M570 160H698"/>
+          <path class="arrow" d="M230 160H368"/>
+          <use href="#request" x="284" y="144" text-anchor="middle"/>
+          <use href="#query" x="635" y="144" text-anchor="middle"/>
+          <use href="#client" x="30" y="95"/>
+          <use href="#api" x="370" y="95"/>
+          <use href="#db" x="700" y="95"/>
+        </svg>
+        <svg class="narrow" viewBox="0 0 320 620" role="img" aria-labelledby="narrow-title narrow-desc">
+          <title id="narrow-title">Report lookup from top to bottom</title>
+          <desc id="narrow-desc">The browser calls the Reports API. The API reads PostgreSQL. Both services run in the application network.</desc>
+          <rect class="boundary" x="26" y="215" width="268" height="385" rx="17"/>
+          <text class="zone" x="98" y="244">APPLICATION NETWORK</text>
+          <path class="arrow" d="M82 150V258"/>
+          <path class="arrow" d="M82 390V448"/>
+          <use href="#request" x="98" y="188"/>
+          <use href="#query" x="98" y="426"/>
+          <use href="#client" x="60" y="20"/>
+          <use href="#api" x="60" y="260"/>
+          <use href="#db" x="60" y="450"/>
+        </svg>
+      </div>
+      <figcaption>
+        The browser requests a report over HTTPS. Inside the application network, the Reports API
+        reads the report by ID from PostgreSQL. Arrows show requests. The dashed line marks the network boundary.
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>

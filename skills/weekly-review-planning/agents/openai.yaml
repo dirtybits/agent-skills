@@ -1,0 +1,4 @@
+interface:
+  display_name: "Weekly Review and Planning"
+  short_description: "Review commitments and plan work that fits the week"
+  default_prompt: "Use $weekly-review-planning to check what slipped, plan next week around my commitments, and list what to defer."

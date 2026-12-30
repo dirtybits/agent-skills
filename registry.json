@@ -3,6 +3,34 @@
   "agentvouch_author_wallet": "asuavUDGmrVHr4oD1b4QtnnXgtnEcBa8qdkfZz7WZgw",
   "skills": [
     {
+      "name": "architecture-diagram",
+      "path": "skills/architecture-diagram",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "architecture",
+        "diagrams",
+        "svg",
+        "html",
+        "infrastructure"
+      ],
+      "publish_decision": "candidate-with-attribution",
+      "provenance": {
+        "summary": "Local adaptation by dirtybits of the Hermes Agent skill architecture-diagram 1.0.0, based on Cocoon AI’s original.",
+        "source": "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/skills/creative/architecture-diagram/SKILL.md",
+        "original_source": "https://github.com/Cocoon-AI/architecture-diagram-generator/blob/4b9087d55268c79a935105439dbcd37b630fc3f3/architecture-diagram.zip",
+        "license_sources": [
+          "https://github.com/Cocoon-AI/architecture-diagram-generator/blob/4b9087d55268c79a935105439dbcd37b630fc3f3/LICENSE",
+          "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/LICENSE"
+        ],
+        "attribution_notes": [
+          "LICENSE.txt preserves the MIT notices for Cocoon AI and Nous Research.",
+          "The adaptation replaces the original template with a self-contained SVG example and adds checks for accessible labels and verified connections."
+        ]
+      },
+      "author": "Cocoon AI (hello@cocoon-ai.com), ported by Hermes Agent"
+    },
+    {
       "name": "dogfood",
       "path": "skills/dogfood",
       "origin": "hermes-bundled",
@@ -171,6 +199,33 @@
         "safety"
       ],
       "publish_decision": "candidate"
+    },
+    {
+      "name": "llama-cpp",
+      "path": "skills/llama-cpp",
+      "origin": "third-party",
+      "license": "MIT",
+      "tags": [
+        "llama-cpp",
+        "gguf",
+        "inference",
+        "quantization"
+      ],
+      "publish_decision": "candidate-with-attribution",
+      "provenance": {
+        "summary": "Local adaptation by dirtybits of the Hermes Agent skill llama-cpp 2.1.2, based on Orchestra Research’s original.",
+        "source": "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/skills/mlops/inference/llama-cpp/SKILL.md",
+        "original_source": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/12-inference-serving/llama-cpp/SKILL.md",
+        "license_sources": [
+          "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/LICENSE",
+          "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/LICENSE"
+        ],
+        "attribution_notes": [
+          "LICENSE.txt preserves the MIT notices for Claude AI Research Skills Contributors and Nous Research.",
+          "The adaptation checks model files, memory limits, local generation and the model served through the API."
+        ]
+      },
+      "author": "Orchestra Research"
     },
     {
       "name": "meeting-action-items",
@@ -425,6 +480,31 @@
         "repo_skill_id": "71a463dc-4071-452d-880f-f00738e0bee8",
         "url": "https://agentvouch.xyz/skills/wallet-asuavudg/web3-protocol-design"
       }
+    },
+    {
+      "name": "weekly-review-planning",
+      "path": "skills/weekly-review-planning",
+      "origin": "hermes-bundled",
+      "license": "MIT",
+      "tags": [
+        "weekly-review",
+        "planning",
+        "calendar",
+        "project-management"
+      ],
+      "publish_decision": "candidate-with-attribution",
+      "provenance": {
+        "summary": "Local adaptation by dirtybits of the Hermes Agent skill weekly-review-planning 0.1.0.",
+        "source": "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/skills/productivity/weekly-review-planning/SKILL.md",
+        "license_sources": [
+          "https://github.com/NousResearch/hermes-agent/blob/f84ecd36071a83f3a56927b16643507079b74683/LICENSE"
+        ],
+        "attribution_notes": [
+          "LICENSE.txt preserves the MIT notices for Nous Research.",
+          "The adaptation separates commitments from proposals, budgets time around calendar events and keeps a backlog."
+        ]
+      },
+      "author": "Ben Barclay (benbarclay), Hermes Agent"
     },
     {
       "name": "x-integration",

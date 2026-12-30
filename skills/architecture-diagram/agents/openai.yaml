@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Diagram"
+  short_description: "Draw system boundaries and data flows in offline HTML"
+  default_prompt: "Use $architecture-diagram to trace a request through this system and draw a standalone HTML diagram with the verified connections."
