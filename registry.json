@@ -187,13 +187,14 @@
         "papers",
         "markets",
         "feeds",
-        "workflow"
+        "workflow",
+        "benchmarks"
       ],
       "publish_decision": "candidate-with-attribution",
       "provenance": {
-        "summary": "Local Hermes Agent + dirtybits-created umbrella skill. No exact public/Hermes-repo match found for this umbrella skill name during 2026-06-25 provenance spike.",
+        "summary": "The repository records the Hermes Agent and dirtybits consolidation in commit fcccab6 on 2026-06-25.",
         "attribution_notes": [
-          "Includes third-party/adapted absorbed packages including blogwatcher and research-paper-writing; retain source/author/license metadata in those files."
+          "Retain component authorship and license notices. The archived packages credit Hermes Agent, JulienTant and Hyaxia, Andrej Karpathy's LLM Wiki pattern, Teknium, and Orchestra Research."
         ]
       },
       "author": "Hermes Agent + dirtybits"
@@ -212,11 +213,25 @@
       ],
       "publish_decision": "candidate",
       "provenance": {
-        "summary": "Original dirtybits-authored guidance informed by the public Simplified Technical English overview.",
+        "summary": "Original dirtybits guidance informed by the writing rules and dictionary guide in ASD-STE100 Issue 9.",
         "attribution_notes": [
-          "Uses general clarity principles and original examples; does not reproduce or claim formal compliance with ASD-STE100."
+          "Uses original examples for procedures, decisions, measurements and labels. The skill does not reproduce the dictionary or claim formal ASD-STE100 compliance."
         ]
       }
+    },
+    {
+      "name": "simplified-technical-project",
+      "path": "skills/simplified-technical-project",
+      "origin": "authored",
+      "license": "MIT",
+      "tags": [
+        "planning",
+        "mvp",
+        "scope",
+        "backlog",
+        "project-management"
+      ],
+      "publish_decision": "candidate"
     },
     {
       "name": "skills-organization",
