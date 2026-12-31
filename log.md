@@ -23,3 +23,8 @@
 - Set all four entries to `candidate-with-attribution`. The AgentVouch publishing script skips them.
 - Adapted `weekly-review-planning`, `architecture-diagram`, and `llama-cpp` from the same Hermes snapshot. Set all three entries to `candidate-with-attribution`.
 - Preserved the Nous Research notice in all three packages. Included the [Cocoon AI notice](https://github.com/Cocoon-AI/architecture-diagram-generator/blob/4b9087d55268c79a935105439dbcd37b630fc3f3/LICENSE) in the diagram package and the Orchestra Research project notice in `llama-cpp`.
+
+## 2026-12-31
+
+- Updated `github-workflows` to check upstream changes, issues, PRs, and local work before starting or resuming implementation. Recheck for overlap before pushing, opening a PR, or merging.
+- Updated `simplified-technical-project` to plan one testable outcome per PR and identify dependencies and merge order.

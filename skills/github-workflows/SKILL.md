@@ -2,50 +2,77 @@
 type: Skill
 title: "GitHub Workflows"
 resource: "https://github.com/dirtybits/agent-skills/tree/main/skills/github-workflows"
-tags: ["github", "git", "pull-requests", "stacked-prs", "ci", "workflow"]
-timestamp: "2026-12-31T04:19:09Z"
+tags: ["github", "git", "pull-requests", "stacked-prs", "worktrees", "ci", "workflow"]
+timestamp: "2026-12-31T23:48:35Z"
 okf_version: "0.1"
 name: github-workflows
-description: "Use for GitHub authentication, repositories, issues, pull requests, stacked PRs, code review, CI, merges, releases and API fallbacks."
-version: 1.1.0
+description: "Use before starting or resuming work in a GitHub repository to check upstream changes and overlapping work. Also use for authentication, issues, pull requests, stacked PRs, reviews, CI, merges, releases, and API fallbacks."
+version: 1.2.0
 author: Hermes Agent + dirtybits
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [github, git, pull-requests, stacked-prs, issues, code-review, ci, auth, repositories]
-    related_skills: []
+    tags: [github, git, pull-requests, stacked-prs, worktrees, issues, code-review, ci, auth, repositories]
+    related_skills: [simplified-technical-project, multi-agent-worktree-discipline]
 ---
 # GitHub Workflows
 
-## Overview
+Prefer the authenticated `gh` CLI. If needed, use Git and the GitHub REST or GraphQL API with authorized credentials.
+Check the active account and target repository before making changes. Keep credentials out of logs and replies.
 
-This umbrella replaces narrow GitHub skills with one class-level workflow. Load it whenever the task involves GitHub state or Git repository work that will touch GitHub: authentication, cloning/forking, issues, PRs, code review, CI, releases, or API fallbacks.
+## Check for existing work before editing
 
-Prefer the `gh` CLI when authenticated. Fall back to `git` plus GitHub REST/GraphQL with `$GITHUB_TOKEN` when `gh` is missing or lacks a scope.
+Run this check before starting or resuming implementation, even if the user has not requested a pull request (PR).
+Start with the requested behavior, likely files, and any issue number.
 
-## When to Use
+1. **Identify the target.** Run `git remote -v` and `git status --short --branch`. Confirm the receiving repository and base branch.
+   For a fork, distinguish the upstream repository from the push destination. For a stack, check the parent branch.
+2. **Check local work.** Run `git branch -vv` and `git worktree list`. Inspect related commits and uncommitted changes in relevant worktrees.
+   If multiple agents or worktrees are active, use `$multi-agent-worktree-discipline`. Preserve other people's edits.
+3. **Fetch the base.** Run `git fetch REMOTE BASE` with the confirmed remote and branch. On success, record `git rev-parse FETCH_HEAD`.
+   Inspect recent commits. Use `git log --oneline HEAD..FETCH_HEAD` to find upstream commits missing from the current branch.
+   Leave the current checkout intact during this check.
+4. **Check GitHub.** Search related issues, open PRs including drafts, and recently merged PRs in the receiving repository.
+   Search by behavior, component, and issue number. Inspect the changed files and actual diff of likely matches.
+   Different titles can describe the same fix. Two edits to one file can be independent.
 
-- Set up or troubleshoot GitHub auth.
-- Clone, fork, create, or inspect repositories.
-- Create, triage, label, or comment on issues.
-- Implement work on a branch and open/update/merge a PR.
-- Review a PR or request a pre-commit review before pushing.
-- Inspect codebase size/languages before planning repository work.
-- Diagnose or monitor GitHub Actions / CI failures.
+Use the receiving repository's `OWNER/REPO` and the matching PR number `N` in these commands.
+Expand limited results when relevant work may be missing. Omit `--name-only` to inspect the patch.
 
-Do not use for generic local debugging unless GitHub state matters; use `systematic-debugging` or the software-development umbrella for pure local work.
+```bash
+gh issue list --repo OWNER/REPO --state open
+gh pr list --repo OWNER/REPO --state open --json number,title,isDraft,baseRefName,headRefName,url
+gh pr list --repo OWNER/REPO --state merged --limit 20
+gh pr diff N --repo OWNER/REPO --name-only
+```
 
-## Operating Pattern
+| Finding | Action |
+| --- | --- |
+| Already on the base | Verify the requested behavior there. Skip work that already passes. |
+| An active PR or local change covers it | Identify the PR or worktree. Avoid a duplicate. Extend that work only within the user's request. |
+| Partial overlap | Keep only the missing behavior and its tests in the new change. |
+| Dependency or conflict | Name the affected paths, owner if known, and merge order. Continue independent work. |
+| No relevant overlap | Proceed from the verified base or continue the existing branch. |
 
-1. **Discover repository context.** Run `git remote -v`, `git status --short --branch`, and derive `OWNER/REPO` from the GitHub remote.
-2. **Check auth before side effects.** Prefer `gh auth status`; otherwise locate `$GITHUB_TOKEN` from the environment or `~/.hermes/.env`. Never claim a push/PR/comment happened until the command returns a URL or status.
-3. **Search before creating.** Search existing issues and PRs for duplicates before opening new maintainer-visible artifacts.
-4. **Make minimal, reviewable changes.** Use a branch, conventional commits, and a clear PR body with summary + tests.
-5. **Verify with real outputs.** Run tests locally when possible, inspect CI status/logs, and report exact URLs/IDs.
-6. **Escalate permission blockers honestly.** If PAT scopes, fork permissions, or branch protections block the action, leave the branch/patch ready and explain the failed command.
+If a check fails, say what remains unverified. Try another available source. Continue work that does not depend on the result.
+Keep the report brief. Cite the relevant PR, commit, or worktree when it changes the plan.
 
-## Labeled Subsections from Former Narrow Skills
+## Deliver one change
+
+1. Keep one testable outcome per PR. Start new branches from the verified base. Use focused, conventional commits.
+2. Run the smallest test that proves the change. Run the repository's required checks and inspect the diff for unrelated edits.
+3. **Before pushing or opening a PR**, refresh the base and check for new or updated overlapping work.
+   Compare the actual changed paths and behavior with the latest commits and PRs. Recheck affected tests if the base changed.
+4. When authorized, push the first reviewable change promptly. Reuse the branch's existing PR or open one for the change.
+   Choose a draft when early visibility helps others coordinate. Keep unrelated work separate. Stack only dependent changes.
+5. Monitor CI and review feedback on the current commit. Address blocking findings and verify each fix.
+6. **Before merging**, repeat the overlap check. Verify the current base, PR head, required checks, approvals, and mergeability.
+   If the head changed, review the new diff. Merge only when authorized and repository requirements pass.
+7. Verify the remote result and report the commit or PR URL. After a merge, fetch the updated base before starting the next change.
+   If permissions block delivery, preserve the local work and report the failed operation.
+
+## GitHub operations
 
 ### Auth and credentials
 
@@ -67,7 +94,6 @@ Do not use for generic local debugging unless GitHub state matters; use `systema
 
 ### Pull requests and CI
 
-- Branch from an up-to-date base, commit focused changes, push, open PR, then monitor checks.
 - PR bodies should include Summary and Test Plan. Mention closing issues only when semantically correct.
 - Before telling the user to run `gh pr create --body-file /tmp/pr-body.md` or similar, actually write the referenced title/body files to `/tmp` and verify they exist. Prefer `/tmp/pr-title.txt` plus `/tmp/pr-body.md` so the final command can be copy-pasted without missing-file errors.
 - If `gh pr create` fails with `GraphQL: Resource not accessible by personal access token (createPullRequest)` or REST PR creation returns `403 Resource not accessible by personal access token`, diagnose token scope/source before retrying. Check whether `GH_TOKEN`, `GITHUB_TOKEN`, `GH_ENTERPRISE_TOKEN`, or `GITHUB_ENTERPRISE_TOKEN` are set; those environment tokens can shadow stored `gh` credentials. Also check `gh auth status -h github.com` and repo permission with `gh repo view OWNER/REPO --json viewerPermission,viewerCanAdminister`.
@@ -117,7 +143,8 @@ Former standalone skill packages are preserved under `references/absorbed-packag
 
 - [ ] Repository and `OWNER/REPO` confirmed.
 - [ ] Auth method confirmed without exposing secrets.
-- [ ] Existing issues/PRs searched before creating new ones.
+- [ ] Upstream changes, issues, PRs, local branches, and worktrees checked before implementation. Coverage gaps identified.
+- [ ] New overlap checked before pushing, opening a PR, or merging. Required checks verified for the current commit.
 - [ ] Local changes are on a branch with a clean, focused diff.
 - [ ] Tests or CI status checked with real command output.
 - [ ] Final response includes exact URLs, issue/PR numbers, or the blocker command/error.
@@ -130,6 +157,9 @@ It consolidates older local GitHub workflow skills under `references/absorbed-pa
 
 ## Citations
 
+- [Fetch a branch and inspect the fetched commit](https://git-scm.com/docs/git-fetch)
+- [List local worktrees](https://git-scm.com/docs/git-worktree)
+- [List pull requests](https://cli.github.com/manual/gh_pr_list) and [inspect their diffs](https://cli.github.com/manual/gh_pr_diff)
 - [GitHub stack structure, checks and merge behavior](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs)
 - [GitHub stack quickstart](https://docs.github.com/en/pull-requests/get-started/stacked-prs-quickstart)
 - [GitHub CLI stack commands and side effects](https://docs.github.com/en/pull-requests/reference/stacked-prs-cli-commands)

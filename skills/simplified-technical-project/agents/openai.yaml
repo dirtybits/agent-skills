@@ -1,4 +1,4 @@
 interface:
   display_name: "Simplified Technical Project"
-  short_description: "Define an MVP, choose next steps, and manage the backlog"
-  default_prompt: "Use $simplified-technical-project to scope the smallest useful first release, define how to test it, and separate the next steps from the backlog."
+  short_description: "Scope an MVP and plan small, testable pull requests"
+  default_prompt: "Use $simplified-technical-project to define the MVP, plan the first testable change, and separate next steps from the backlog."

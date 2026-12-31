@@ -2,10 +2,10 @@
 type: Skill
 name: simplified-technical-project
 title: "Simplified Technical Project"
-description: "Use when defining a minimum viable product (MVP), preventing scope creep, or deciding what to build first. Define how to verify the result, list the next steps, and keep deferred ideas in a separate backlog."
+description: "Use when starting a project, planning a feature, or controlling scope. Define a minimum viable product (MVP), plan small pull requests with completion tests, and separate next steps from the backlog."
 resource: "https://github.com/dirtybits/agent-skills/tree/main/skills/simplified-technical-project"
-tags: ["planning", "mvp", "scope", "backlog", "project-management"]
-timestamp: "2026-12-30T17:51:06Z"
+tags: ["planning", "mvp", "scope", "backlog", "pull-requests", "project-management"]
+timestamp: "2026-12-31T23:48:35Z"
 okf_version: "0.1"
 license: MIT
 ---
@@ -29,6 +29,21 @@ lets that person complete the task so you can test whether the solution helps.
 
 If the requirements exceed the available time or budget, explain the conflict.
 Recommend a specific cut and describe its effect. Keep the requirement until the user changes it.
+
+## Plan one testable change at a time
+
+For a GitHub project, use `$github-workflows` to check upstream changes, open pull requests (PRs), and local work.
+Plan only the work that remains. If the current version passes the completion test, report the result and stop.
+
+1. Start with the smallest change that delivers a useful result. Keep the implementation and its tests together.
+2. For each proposed PR, name the outcome, what stays out, and a check that proves the outcome.
+3. Ask whether the change can merge safely on its own. Keep one PR if splitting it would leave broken behavior.
+4. Give independent outcomes separate PRs. If one change needs another, name the dependency and merge order.
+   Use a stack only when reviewing the dependent change early helps.
+5. When the check passes, prepare the change for review without waiting for unrelated work. Leave deferred ideas in the backlog.
+
+For a small change, one sentence and a test can be enough. Use the project's existing delivery process.
+Planning a PR does not authorize pushing code, opening the PR, or merging it.
 
 ## Keep two lists
 
@@ -66,6 +81,9 @@ Try to check in the same guest again. The guest still appears as present and the
 1. Add a check-in button beside each name. Verify that only the selected guest appears as present.
 2. Save attendance by guest ID. Run the completion test to verify the count after a reload.
 3. Observe a volunteer using a sample list. Record where the volunteer needs help.
+
+**First PR** — Keep the button, saved attendance, and duplicate check together. Run the completion test above.
+A button that loses attendance on reload would fail the test. The volunteer trial can follow the PR.
 
 **Backlog**
 
