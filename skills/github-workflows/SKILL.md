@@ -1,19 +1,19 @@
 ---
 type: Skill
-title: "Github Workflows"
+title: "GitHub Workflows"
 resource: "https://github.com/dirtybits/agent-skills/tree/main/skills/github-workflows"
-tags: ["github", "git", "pull-requests", "ci", "workflow"]
-timestamp: "2026-06-25T06:43:10Z"
+tags: ["github", "git", "pull-requests", "stacked-prs", "ci", "workflow"]
+timestamp: "2026-12-31T04:19:09Z"
 okf_version: "0.1"
 name: github-workflows
-description: "Use when doing GitHub work end-to-end: auth, repository setup, issue triage, PR implementation, code review, CI monitoring, merge/release, and fallback REST workflows."
-version: 1.0.0
+description: "Use for GitHub authentication, repositories, issues, pull requests, stacked PRs, code review, CI, merges, releases and API fallbacks."
+version: 1.1.0
 author: Hermes Agent + dirtybits
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [github, git, pull-requests, issues, code-review, ci, auth, repositories]
+    tags: [github, git, pull-requests, stacked-prs, issues, code-review, ci, auth, repositories]
     related_skills: []
 ---
 # GitHub Workflows
@@ -76,6 +76,17 @@ Do not use for generic local debugging unless GitHub state matters; use `systema
 - If CI fails, inspect failed logs before patching; do not guess from the check name alone.
 - If `gh auth status` shows the right user/permissions but `git push` returns 403, treat it as a git credential-helper/token-path mismatch rather than a repository permission fact. Verify with `gh repo view --json viewerPermission`, then either run `gh auth setup-git`, push over SSH if configured, or use a temporary `GIT_ASKPASS`/extraheader flow that sources `gh auth token`; never print the token, and still report the exact push blocker if it remains.
 
+### Stacked pull requests
+
+Use a stack when each change depends on the one below it. Keep unrelated work separate. GitHub requires all branches in the same repository.
+
+1. **Map the dependencies.** Start at the trunk, usually `main`. Each higher PR targets the head branch of the PR below it. Check the current base, head and commit of each PR. Review each layer against its own base with `git diff BASE...HEAD` using the verified commits.
+2. **Check GitHub membership.** A chain of base branches alone does not prove GitHub linked the PRs. Look for the stack map on GitHub or query the GraphQL `stack` field. If the field is unavailable, report membership as unverified. For a locally tracked stack, inspect `gh stack view`.
+3. **Publish within scope.** For one dependent draft, use `gh pr create --draft --base PARENT_BRANCH --head CHILD_BRANCH`. For an authorized stack, check `gh extension list` and the installed command help. The extension is `github/gh-stack`. GitHub also supports linking through the website.
+4. **Start a new stack when authorized.** For example, `gh stack init --base main feature-api` creates or adopts the bottom branch and enables Git to reuse conflict resolutions. Use `gh stack add feature-ui` for the dependent layer. Check `gh stack view` and the draft settings before submitting.
+5. **Link existing PRs only when requested.** For example, `gh stack link 10 20 30` lists PRs from bottom to top. Check the proposed order and bases first. Linking can retarget PRs and trigger checks. Branch arguments can also push code and open PRs. Confirm the resulting stack URL, order, bases, draft states and checks.
+6. **Check the full effect before updating or merging.** `gh stack submit` pushes branches and creates or updates the PRs and their stack. `gh stack sync` can rebase and push them. Check the trunk rules and CI for every linked layer. Merging through a middle or top PR includes the lower PRs. Confirm authorization for every affected PR. After a partial merge, recheck the remaining bases, commit IDs and checks before continuing.
+
 ### Code review
 
 - Review diffs, not vibes: `gh pr diff`, changed files, test impact, security implications, and backwards compatibility.
@@ -87,8 +98,8 @@ Do not use for generic local debugging unless GitHub state matters; use `systema
 When asked to determine a merge order for a repo's open PRs, ground the answer in both GitHub state and local mergeability rather than only titles:
 
 1. List open PRs with `gh pr list --json number,title,headRefName,baseRefName,isDraft,mergeStateStatus,statusCheckRollup,body,url` and note draft/WIP language, failing/pending checks, and whether checks are stale or current.
-2. Fetch PR heads locally, e.g. `git fetch origin main '+refs/pull/*/head:refs/remotes/pr/*' --prune`, then compare each PR to `origin/main` with `git merge-base --is-ancestor origin/main refs/remotes/pr/NUMBER` and `git diff --name-only origin/main...refs/remotes/pr/NUMBER`.
-3. Use a temporary worktree from `origin/main` to test mergeability without touching the user's checkout: `git worktree add <tmp> origin/main`; for each candidate run `git merge --no-commit --no-ff refs/remotes/pr/NUMBER`, record conflicts with `git diff --name-only --diff-filter=U`, then abort/reset and remove the worktree.
+2. Check the current head and base commits. For a stack, follow the dependency order above. Fetch missing commits without pruning refs. Check ancestry with `git merge-base --is-ancestor BASE HEAD` and list changes with `git diff --name-only BASE...HEAD`.
+3. Test mergeability with `git merge-tree --write-tree BASE HEAD` when available. Otherwise, use an isolated worktree at the verified base. Record any conflicting paths. Keep the user's working files intact.
 4. If the ordering depends on stacked docs or shared files, test likely sequences in the temp worktree. Report which sequence creates conflicts and which files need rebasing.
 5. Prioritize merge order by: unblockers/safety/protocol correctness first, small correctness fixes before large feature surfaces, observability after correctness, and explicitly WIP/product-decision PRs last/hold even if they are technically mergeable.
 6. Final output should separate "merge now", "rebase/fix then merge", "feature after hardening", and "hold" when applicable, with exact PR numbers, URLs, check/merge status, and conflict file paths. Do not merge unless the user explicitly asked for merging.
@@ -116,3 +127,9 @@ Former standalone skill packages are preserved under `references/absorbed-packag
 This is a local Hermes Agent + dirtybits-created umbrella skill from Andy/dirtybits' Hermes environment. A 2026-06-25 provenance spike found no exact public web/GitHub/Hermes-repo match for `name: github-workflows`.
 
 It consolidates older local GitHub workflow skills under `references/absorbed-packages/`. Preserve each absorbed package's original frontmatter, author, license, and attribution when redistributing. Notable adapted source: `requesting-code-review` cites `obra/superpowers + MorAlekss`.
+
+## Citations
+
+- [GitHub stack structure, checks and merge behavior](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs)
+- [GitHub stack quickstart](https://docs.github.com/en/pull-requests/get-started/stacked-prs-quickstart)
+- [GitHub CLI stack commands and side effects](https://docs.github.com/en/pull-requests/reference/stacked-prs-cli-commands)

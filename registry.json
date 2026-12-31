@@ -173,6 +173,7 @@
         "github",
         "git",
         "pull-requests",
+        "stacked-prs",
         "ci",
         "workflow"
       ],
